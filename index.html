@@ -61,7 +61,10 @@ footer{margin-top:35px;color:#ffe2a6;font-size:1.1rem}
   </section>
   <footer>🎊 Happy Birthday Sehar! Stay Blessed! 💗🎂</footer>
 </main>
-<audio id="birthdayMusic" loop preload="metadata"><source src="heeriye.mp4" type="video/mp4"></audio>
+
+<!-- Yahan maine audio tag fix kar diya hai -->
+<audio id="birthdayMusic" src="heeriye.mp4" loop preload="auto"></audio>
+
 <div id="lightbox" onclick="closePhoto()"><button id="closeLightbox" onclick="closePhoto()">✕ Close</button><img id="largePhoto" src="" alt="Enlarged photo"></div>
 <script>
 const song=document.getElementById('birthdayMusic');
