@@ -49,20 +49,19 @@ footer{margin-top:35px;color:#ffe2a6;font-size:1.1rem}
     <h2>📸 Sehar's Memory Gallery 💖</h2>
     <p class="gallery-intro">A few beautiful moments to celebrate your special day!</p>
     <div class="gallery">
-      <div class="photo" onclick="showPhoto(0)"><img src="photo1.webp" alt="Sher photo 1"><span>Beautiful Memories ✨</span></div>
-      <div class="photo" onclick="showPhoto(1)"><img src="photo2.webp" alt="Sher photo 2"><span>Special Moments 💛</span></div>
-      <div class="photo" onclick="showPhoto(2)"><img src="photo3.webp" alt="Sher photo 3"><span>Keep Shining 🌟</span></div>
-      <div class="photo" onclick="showPhoto(3)"><img src="photo4.webp" alt="Sher photo 4"><span>Smile Always 😊</span></div>
-      <div class="photo" onclick="showPhoto(4)"><img src="photo5.webp" alt="Sher photo 5"><span>Lots of Happiness 🌸</span></div>
-      <div class="photo" onclick="showPhoto(5)"><img src="photo6.webp" alt="Sher photo 6"><span>Lovely Memories 💕</span></div>
-      <div class="photo" onclick="showPhoto(6)"><img src="photo7.webp" alt="Sher photo 7"><span>Stay Blessed 🎀</span></div>
-      <div class="photo" onclick="showPhoto(7)"><img src="photo8.webp" alt="Sher photo 8"><span>Birthday Wishes 🎂</span></div>
+      <div class="photo" onclick="showPhoto(0)"><img src="photo1.jpg" alt="Sher photo 1"><span>Beautiful Memories ✨</span></div>
+      <div class="photo" onclick="showPhoto(1)"><img src="photo2.jpg" alt="Sher photo 2"><span>Special Moments 💛</span></div>
+      <div class="photo" onclick="showPhoto(2)"><img src="photo3.jpg" alt="Sher photo 3"><span>Keep Shining 🌟</span></div>
+      <div class="photo" onclick="showPhoto(3)"><img src="photo4.jpg" alt="Sher photo 4"><span>Smile Always 😊</span></div>
+      <div class="photo" onclick="showPhoto(4)"><img src="photo5.jpg" alt="Sher photo 5"><span>Lots of Happiness 🌸</span></div>
+      <div class="photo" onclick="showPhoto(5)"><img src="photo6.jpg" alt="Sher photo 6"><span>Lovely Memories 💕</span></div>
+      <div class="photo" onclick="showPhoto(6)"><img src="photo7.jpg" alt="Sher photo 7"><span>Stay Blessed 🎀</span></div>
+      <div class="photo" onclick="showPhoto(7)"><img src="photo8.jpg" alt="Sher photo 8"><span>Birthday Wishes 🎂</span></div>
     </div>
   </section>
   <footer>🎊 Happy Birthday Sehar! Stay Blessed! 💗🎂</footer>
 </main>
 
-<!-- Yahan maine audio tag fix kar diya hai -->
 <audio id="birthdayMusic" src="heeriye.mp4" loop preload="auto"></audio>
 
 <div id="lightbox" onclick="closePhoto()"><button id="closeLightbox" onclick="closePhoto()">✕ Close</button><img id="largePhoto" src="" alt="Enlarged photo"></div>
@@ -73,7 +72,7 @@ song.addEventListener('ended',()=>document.getElementById('musicButton').textCon
 function celebrate(){document.getElementById('message').style.display='block';for(let i=0;i<10;i++)setTimeout(()=>createFirework(Math.random()*innerWidth,Math.random()*innerHeight*.65),i*220);}
 const balloonEmojis=['🎈','💜','💛','🎈','🎊'];
 function createBalloon(){const e=document.createElement('div');e.className='balloon';e.textContent=balloonEmojis[Math.floor(Math.random()*balloonEmojis.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),14000)}setInterval(createBalloon,900);
-const photos=Array.from({length:8},(_,i)=>`photo${i+1}.webp`);
+const photos=Array.from({length:8},(_,i)=>`photo${i+1}.jpg`);
 function showPhoto(i){document.getElementById('largePhoto').src=photos[i];document.getElementById('lightbox').style.display='flex'}
 function closePhoto(){document.getElementById('lightbox').style.display='none'}
 const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let particles=[];
