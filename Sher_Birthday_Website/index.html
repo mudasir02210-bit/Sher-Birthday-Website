@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sehar!</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;overflow-x:hidden;font-family:Georgia,serif;color:#fff;text-align:center;background:radial-gradient(ellipse at 50% 35%,#8b421d 0%,#4b174c 55%,#160923 100%)}
+.container{position:relative;z-index:2;min-height:100vh;padding:55px 18px 45px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+h1{font-size:clamp(2.2rem,7vw,5rem);color:#ffd52a;text-shadow:0 0 15px #ff9c00,0 0 32px #ff4c9a;animation:glow 2s infinite alternate}
+@keyframes glow{to{text-shadow:0 0 28px #ffd52a,0 0 45px #ff4c9a}}
+.subtitle{font-size:clamp(1rem,3vw,1.4rem);margin:18px auto;line-height:1.6;color:#fff0cf;max-width:760px}
+.cake{font-size:clamp(4rem,10vw,7rem);margin:15px;animation:bounce 2s infinite}@keyframes bounce{50%{transform:translateY(-15px) rotate(3deg)}}
+button{border:0;border-radius:35px;padding:14px 24px;margin:9px;background:linear-gradient(45deg,#ffcf00,#ff8a00);color:#32142a;font-size:1rem;font-weight:bold;cursor:pointer;box-shadow:0 0 20px #ffae00;transition:.25s}button:hover{transform:scale(1.06)}
+#message{display:none;margin:20px auto;padding:18px;max-width:650px;border:1px solid #ffdc8b;border-radius:18px;background:#ffffff18;color:#ffe6a6;font-size:1.25rem;line-height:1.7;animation:appear .7s ease}@keyframes appear{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.wishes{width:min(900px,100%);margin:48px auto 0}.wishes h2{font-size:clamp(1.8rem,5vw,2.7rem);color:#ffdc73;margin-bottom:18px;text-shadow:0 0 15px #ff8a00}.wish-card{margin:14px auto;padding:20px 22px;max-width:760px;border:1px solid #ffdc8b;border-radius:18px;background:linear-gradient(135deg,#ffffff20,#ffcf0014);box-shadow:0 8px 24px #0004;color:#fff0cf;font-size:clamp(1rem,2.5vw,1.2rem);line-height:1.8;animation:rise .8s both}.wish-card strong{display:block;color:#ffd76a;font-size:1.15em;margin-bottom:5px}.gallery-wrap{width:min(1100px,100%);margin:45px auto 0}.gallery-wrap h2{font-size:clamp(1.8rem,5vw,2.7rem);color:#ffdc73;margin-bottom:10px;text-shadow:0 0 15px #ff8a00}.gallery-intro{color:#ffe9d0;margin-bottom:22px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px}
+.photo{position:relative;overflow:hidden;border:3px solid #ffd76a;border-radius:18px;background:#32142a;box-shadow:0 8px 25px #0007;cursor:pointer;animation:rise .8s both}
+.photo img{display:block;width:100%;height:280px;object-fit:cover;transition:transform .5s}.photo:hover img{transform:scale(1.08)}
+.photo span{position:absolute;bottom:0;left:0;right:0;padding:12px;background:linear-gradient(transparent,#17051ddd);color:#fff2bd;font-size:1rem}
+@keyframes rise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.balloon{position:fixed;bottom:-100px;font-size:38px;z-index:1;animation:floatUp linear forwards;pointer-events:none}@keyframes floatUp{to{transform:translateY(-120vh) rotate(25deg)}}
+#fireworks{position:fixed;inset:0;pointer-events:none;z-index:3}
+#lightbox{display:none;position:fixed;inset:0;background:#09000fee;z-index:10;align-items:center;justify-content:center;padding:20px}#lightbox img{max-width:min(92vw,850px);max-height:85vh;border:3px solid #ffd76a;border-radius:15px;object-fit:contain}#closeLightbox{position:absolute;top:18px;right:22px;background:#fff;color:#222;font-size:1.2rem;padding:8px 15px}
+footer{margin-top:35px;color:#ffe2a6;font-size:1.1rem}
+@media(max-width:520px){.container{padding-top:35px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo img{height:210px}.photo{border-width:2px}}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main class="container">
+  <h1>🎉 Happy Birthday Sehar! 🎉</h1>
+  <p class="subtitle">Today is your special day! ✨</p>
+  <div class="cake">🎂</div>
+  <p class="subtitle">May your life be full of happiness, success and beautiful memories! ❤️</p>
+  <button onclick="celebrate()">🎁 Open Your Surprise</button>
+  <div id="message">🎊 Happy Birthday Sehar! 🎊<br>May all your dreams come true.<br>Keep smiling and shining! 🌟❤️</div>
+  <button id="musicButton" onclick="toggleMusic()">🎵 Play Heeriye Music</button>
+  <p class="subtitle" style="font-size:.95rem;margin-top:3px">Tap the button to play or pause the song 🎶</p>
+  <section class="wishes">
+    <h2>💌 A Special Birthday Message 💌</h2>
+    <div class="wish-card"><strong>🎂 Birthday Wishes</strong>Happy Birthday Sher! May your life always be filled with happiness, love and endless blessings.</div>
+    <div class="wish-card"><strong>🌟 A Special Message</strong>You are a wonderful person. May every new day bring you beautiful memories and success.</div>
+    <div class="wish-card"><strong>❤️ A Heartfelt Note</strong>Some people make the world more beautiful just by being in it. Keep shining, Sher!</div>
+    <div class="wish-card"><strong>🎉 Best Wishes Always</strong>Stay Happy, Stay Blessed! Happy Birthday Once Again!</div>
+  </section>
+  <section class="gallery-wrap">
+    <h2>📸 Sehar's Memory Gallery 💖</h2>
+    <p class="gallery-intro">A few beautiful moments to celebrate your special day!</p>
+    <div class="gallery">
+      <div class="photo" onclick="showPhoto(0)"><img src="photo1.webp" alt="Sher photo 1"><span>Beautiful Memories ✨</span></div>
+      <div class="photo" onclick="showPhoto(1)"><img src="photo2.webp" alt="Sher photo 2"><span>Special Moments 💛</span></div>
+      <div class="photo" onclick="showPhoto(2)"><img src="photo3.webp" alt="Sher photo 3"><span>Keep Shining 🌟</span></div>
+      <div class="photo" onclick="showPhoto(3)"><img src="photo4.webp" alt="Sher photo 4"><span>Smile Always 😊</span></div>
+      <div class="photo" onclick="showPhoto(4)"><img src="photo5.webp" alt="Sher photo 5"><span>Lots of Happiness 🌸</span></div>
+      <div class="photo" onclick="showPhoto(5)"><img src="photo6.webp" alt="Sher photo 6"><span>Lovely Memories 💕</span></div>
+      <div class="photo" onclick="showPhoto(6)"><img src="photo7.webp" alt="Sher photo 7"><span>Stay Blessed 🎀</span></div>
+      <div class="photo" onclick="showPhoto(7)"><img src="photo8.webp" alt="Sher photo 8"><span>Birthday Wishes 🎂</span></div>
+    </div>
+  </section>
+  <footer>🎊 Happy Birthday Sehar! Stay Blessed! 💗🎂</footer>
+</main>
+<audio id="birthdayMusic" loop preload="metadata"><source src="heeriye.mp4" type="video/mp4"></audio>
+<div id="lightbox" onclick="closePhoto()"><button id="closeLightbox" onclick="closePhoto()">✕ Close</button><img id="largePhoto" src="" alt="Enlarged photo"></div>
+<script>
+const song=document.getElementById('birthdayMusic');
+function toggleMusic(){const b=document.getElementById('musicButton');if(song.paused){song.play().then(()=>b.textContent='⏸ Pause Music').catch(()=>alert('Music file heeriye.mp4 ko index.html ke saath same folder mein rakhein.'));}else{song.pause();b.textContent='🎵 Play Heeriye Music';}}
+song.addEventListener('ended',()=>document.getElementById('musicButton').textContent='🎵 Play Heeriye Music');
+function celebrate(){document.getElementById('message').style.display='block';for(let i=0;i<10;i++)setTimeout(()=>createFirework(Math.random()*innerWidth,Math.random()*innerHeight*.65),i*220);}
+const balloonEmojis=['🎈','💜','💛','🎈','🎊'];
+function createBalloon(){const e=document.createElement('div');e.className='balloon';e.textContent=balloonEmojis[Math.floor(Math.random()*balloonEmojis.length)];e.style.left=Math.random()*100+'vw';e.style.animationDuration=(7+Math.random()*6)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),14000)}setInterval(createBalloon,900);
+const photos=Array.from({length:8},(_,i)=>`photo${i+1}.webp`);
+function showPhoto(i){document.getElementById('largePhoto').src=photos[i];document.getElementById('lightbox').style.display='flex'}
+function closePhoto(){document.getElementById('lightbox').style.display='none'}
+const canvas=document.getElementById('fireworks'),ctx=canvas.getContext('2d');let particles=[];
+function resize(){canvas.width=innerWidth;canvas.height=innerHeight}resize();addEventListener('resize',resize);
+function createFirework(x,y){for(let i=0;i<55;i++){let a=Math.random()*Math.PI*2,s=Math.random()*4+1;particles.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:75,color:`hsl(${Math.random()*360},100%,65%)`})}}
+function animate(){ctx.clearRect(0,0,canvas.width,canvas.height);particles.forEach((p,i)=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.035;p.life--;ctx.globalAlpha=Math.max(0,p.life/75);ctx.fillStyle=p.color;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,Math.PI*2);ctx.fill();if(p.life<=0)particles.splice(i,1)});ctx.globalAlpha=1;requestAnimationFrame(animate)}animate();
+setInterval(()=>createFirework(Math.random()*canvas.width,Math.random()*canvas.height*.55),2400);
+addEventListener('keydown',e=>{if(e.key==='Escape')closePhoto()});
+</script>
+</body>
+</html>
